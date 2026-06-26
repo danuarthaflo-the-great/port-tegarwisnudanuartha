@@ -1,0 +1,130 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-padding-top: 80px;
+    background-color: #FFF8F0;
+    color: #1A1A2E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+
+  body {
+    background-color: #FFF8F0;
+    color: #1A1A2E;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+}
+
+/* Custom Scrollbar - Warm Theme */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FFF8F0;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F0E6D8;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #FFA500;
+}
+
+/* Dot Grid Background: warm ink, 24px gap */
+.bg-dot-grid {
+  background-image: radial-gradient(rgba(26, 26, 46, 0.04) 1.2px, transparent 1.2px);
+  background-size: 24px 24px;
+}
+
+/* Warm Dark Gradient (Experience, Marquee) */
+.bg-warm-dark {
+  background: linear-gradient(135deg, #1A1A2E 0%, #2A1810 100%);
+}
+
+/* Orange Gradient text-clip utility */
+.text-orange-gradient {
+  background: linear-gradient(135deg, #FFA500 0%, #FF6B00 50%, #B80000 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Warm surface gradient */
+.bg-warm-gradient {
+  background: linear-gradient(135deg, #FFF8F0 0%, #FFF0E0 50%, #FFE8D0 100%);
+}
+
+/* Marquee infinite scroll keyframes */
+@keyframes marquee-scroll {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 35s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Gentle float animations */
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Fade mask for Marquee */
+.mask-fade {
+  mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+/* Warm glow pulse for availability dot */
+@keyframes warm-pulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 165, 0, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(255, 165, 0, 0);
+  }
+}
+
+.animate-warm-pulse {
+  animation: warm-pulse 2s ease-in-out infinite;
+}
+
+/* Giant T letter background styling */
+.giant-t {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 800;
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Hide Microsoft Edge / IE browser native password reveal & clear buttons */
+input::-ms-reveal,
+input::-ms-clear {
+  display: none;
+  width: 0;
+  height: 0;
+}
