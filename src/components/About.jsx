@@ -55,7 +55,7 @@ const About = () => {
               </div>
               <div>
                 <span className="text-text-muted block mb-1">KOLABORASI</span>
-                <span className="text-text-primary">UMKM · Museum · F&amp;B · Edukasi</span>
+                <span className="text-text-primary">UMKM · Museum · pameran · F&amp;B · Edukasi</span>
               </div>
             </div>
           </motion.div>
