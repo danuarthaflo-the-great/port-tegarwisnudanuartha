@@ -191,7 +191,7 @@ export const defaultContent = {
     sectionNumber: '05',
     badge: 'TENTANG',
     heading: 'Tegar Wisnu Danuartha',
-    bio: 'Mahasiswa S1 Sistem Informasi (transfer) Universitas AMIKOM Yogyakarta, berfokus membuat pengalaman AR dan aplikasi multimedia interaktif dari prototipe hingga bisa dicoba pengguna. Terbuka untuk kolaborasi dengan UMKM, museum, brand F&B, dan sektor edukasi.',
+    bio: 'Mahasiswa S1 Sistem Informasi (transfer) Universitas AMIKOM Yogyakarta, berfokus membuat pengalaman AR dan aplikasi multimedia interaktif dari prototipe hingga bisa dicoba pengguna. Terbuka untuk kolaborasi dengan UMKM, museum, pameran, brand F&B, dan sektor edukasi.',
     location: 'Yogyakarta, Indonesia',
     image: '/profile.jpg',
     imageAlt: 'Foto profil Tegar Wisnu Danuartha — AR & Interactive Multimedia Developer',
