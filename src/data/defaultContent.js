@@ -181,7 +181,7 @@ export const defaultContent = {
       },
       {
         label: 'Web (Proyek Ini)',
-        items: ['Vite', 'React', 'Tailwind CSS', 'Framer Motion'],
+        items: ['Vite', 'React', 'Tailwind CSS', 'Framer Motion', 'HTML', 'JavaScript'],
       },
     ],
     otherLabel: 'Lainnya',
