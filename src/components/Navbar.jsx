@@ -1,32 +1,35 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
+import TDotLogo from './TDotLogo';
 
 const navLinks = [
-  { name: 'About', href: '#about' },
-  { name: 'Projects', href: '#projects' },
-  { name: 'Experience', href: '#experience' },
-  { name: 'Skills', href: '#skills' },
-  { name: 'Contact', href: '#contact' },
+  { num: '02', name: 'Proyek', href: '#proyek' },
+  { num: '03', name: 'Kapabilitas', href: '#kapabilitas' },
+  { num: '04', name: 'Tools', href: '#tools' },
+  { num: '05', name: 'Tentang', href: '#tentang' },
+  { num: '06', name: 'Kontak', href: '#kontak' },
 ];
 
-const sectionIds = navLinks.map((l) => l.href.replace('#', ''));
+const sectionIds = ['hero', ...navLinks.map((l) => l.href.replace('#', ''))];
 
 const Navbar = () => {
-  const [activeSection, setActiveSection] = useState('about');
+  const [activeSection, setActiveSection] = useState('hero');
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  /* ── Scroll‑shadow trigger ── */
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20);
+    const onScroll = () => setIsScrolled(window.scrollY > 16);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  /* ── IntersectionObserver for active section tracking ── */
   useEffect(() => {
     const observers = [];
+    const options = {
+      rootMargin: '-80px 0px -55% 0px',
+      threshold: 0,
+    };
 
     const handleIntersect = (entries) => {
       entries.forEach((entry) => {
@@ -34,11 +37,6 @@ const Navbar = () => {
           setActiveSection(entry.target.id);
         }
       });
-    };
-
-    const options = {
-      rootMargin: '-80px 0px -55% 0px',
-      threshold: 0,
     };
 
     sectionIds.forEach((id) => {
@@ -53,78 +51,70 @@ const Navbar = () => {
     return () => observers.forEach((obs) => obs.disconnect());
   }, []);
 
-  /* ── Smooth scroll with 80px offset ── */
   const handleNavClick = useCallback((e, href) => {
     e.preventDefault();
     const id = href.replace('#', '');
     const el = document.getElementById(id);
     if (el) {
-      const offsetTop = el.offsetTop - 80;
+      const offsetTop = id === 'hero' ? 0 : el.offsetTop - 72;
       window.scrollTo({ top: offsetTop, behavior: 'smooth' });
       setActiveSection(id);
       setMobileMenuOpen(false);
     }
   }, []);
 
-  /* ── Lock body scroll when mobile menu is open ── */
   useEffect(() => {
-    if (mobileMenuOpen) {
-      document.body.style.overflow = 'hidden';
-    } else {
+    document.body.style.overflow = mobileMenuOpen ? 'hidden' : '';
+    return () => {
       document.body.style.overflow = '';
-    }
-    return () => { document.body.style.overflow = ''; };
+    };
   }, [mobileMenuOpen]);
 
   return (
     <>
-      {/* ════════ Top Bar ════════ */}
-      <nav
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+      <header
+        className={`fixed top-0 left-0 right-0 z-40 transition-colors duration-base border-b ${
           isScrolled
-            ? 'py-3.5 bg-cream/90 backdrop-blur-md border-b border-border-warm shadow-xs'
-            : 'py-5 bg-transparent border-b border-transparent'
+            ? 'bg-bg/95 backdrop-blur-sm border-border'
+            : 'bg-bg/80 backdrop-blur-sm border-border/60'
         }`}
       >
-        <div className="max-w-[1100px] mx-auto px-6 flex items-center justify-between">
-
-          {/* ── Logo ── */}
+        <nav
+          aria-label="Navigasi Utama"
+          className="max-w-6xl mx-auto px-4 sm:px-6 h-[72px] flex items-center justify-between"
+        >
+          {/* Logo */}
           <a
             href="#hero"
-            onClick={(e) => {
-              e.preventDefault();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }}
-            className="flex items-center"
+            onClick={(e) => handleNavClick(e, '#hero')}
+            className="group focus-visible:outline-line-light"
+            aria-label="Kembali ke beranda Tegar Wisnu Danuartha"
           >
-            <img
-              src="/logo.png"
-              style={{ height: '36px' }}
-              className="w-auto object-contain"
-              alt="Tegar Wisnu Danuartha"
-            />
+            <TDotLogo size={24} />
           </a>
 
-          {/* ── Desktop Nav Links ── */}
-          <div className="hidden md:flex items-center space-x-8">
+          {/* Desktop Links */}
+          <div className="hidden md:flex items-center gap-6">
             {navLinks.map((link) => {
               const id = link.href.replace('#', '');
               const isActive = activeSection === id;
               return (
                 <a
-                  key={link.name}
+                  key={link.href}
                   href={link.href}
                   onClick={(e) => handleNavClick(e, link.href)}
-                  className={`relative py-1 font-sans text-sm font-semibold transition-colors duration-300 ${
-                    isActive ? 'text-orange' : 'text-ink-mid hover:text-ink'
+                  className={`relative py-1.5 font-mono text-xs uppercase tracking-widest transition-colors duration-fast ${
+                    isActive
+                      ? 'text-text-primary'
+                      : 'text-text-secondary hover:text-text-primary'
                   }`}
                 >
-                  {link.name}
+                  <span className="text-text-muted mr-1.5">{link.num}</span>
+                  <span>{link.name}</span>
                   {isActive && (
-                    <motion.div
-                      layoutId="activeIndicator"
-                      className="absolute bottom-0 left-0 right-0 h-[2px] bg-orange rounded-full"
-                      transition={{ type: 'spring', stiffness: 380, damping: 30 }}
+                    <span
+                      aria-hidden="true"
+                      className="absolute bottom-0 left-0 right-0 h-px bg-line-light"
                     />
                   )}
                 </a>
@@ -132,73 +122,75 @@ const Navbar = () => {
             })}
           </div>
 
-          {/* ── Hire Me CTA ── */}
+          {/* Desktop CTA */}
           <div className="hidden md:block">
             <a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              className="px-5 py-2.5 rounded-full bg-orange text-white font-sans text-xs font-bold uppercase tracking-wider shadow-sm hover:bg-orange-hover hover:scale-[1.02] transition-all duration-300"
+              href="#kontak"
+              onClick={(e) => handleNavClick(e, '#kontak')}
+              className="inline-flex items-center px-4 py-2 border border-line-light text-text-primary font-mono text-xs uppercase tracking-widest rounded-sm hover:bg-text-primary hover:text-bg transition-colors duration-fast"
             >
-              Hire Me
+              Diskusi AR ↗
             </a>
           </div>
 
-          {/* ── Mobile Hamburger ── */}
-          <div className="md:hidden">
-            <button
-              onClick={() => setMobileMenuOpen((prev) => !prev)}
-              className="text-ink hover:text-orange transition-colors focus:outline-none p-1"
-              aria-label="Toggle Menu"
-            >
-              {mobileMenuOpen ? <X size={24} /> : <Menu size={24} />}
-            </button>
-          </div>
-        </div>
-      </nav>
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            className="md:hidden p-2 border border-border bg-surface text-text-primary hover:border-line-light transition-colors duration-fast rounded-sm"
+            aria-label={mobileMenuOpen ? 'Tutup menu' : 'Buka menu'}
+            aria-expanded={mobileMenuOpen}
+          >
+            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
+        </nav>
+      </header>
 
-      {/* ════════ Mobile Overlay ════════ */}
+      {/* Mobile Drawer */}
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
-            initial={{ opacity: 0, y: -20 }}
+            initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="fixed inset-0 z-30 pt-24 px-6 bg-cream/95 backdrop-blur-lg flex flex-col space-y-6 md:hidden"
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.18, ease: 'easeOut' }}
+            className="fixed inset-0 z-30 pt-[88px] px-4 pb-8 bg-bg border-t border-border flex flex-col justify-between md:hidden overflow-y-auto"
           >
-            {navLinks.map((link, i) => {
-              const id = link.href.replace('#', '');
-              const isActive = activeSection === id;
-              return (
-                <motion.a
-                  key={link.name}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  initial={{ x: -16, opacity: 0 }}
-                  animate={{ x: 0, opacity: 1 }}
-                  transition={{ duration: 0.25, delay: i * 0.05 }}
-                  className={`py-3 text-2xl font-sans font-bold border-b border-border-warm/60 flex justify-between items-center ${
-                    isActive ? 'text-orange' : 'text-ink-mid'
-                  }`}
-                >
-                  <span>{link.name}</span>
-                  {isActive && (
-                    <div className="w-2.5 h-2.5 rounded-full bg-orange animate-warm-pulse" />
-                  )}
-                </motion.a>
-              );
-            })}
+            <div className="divide-y divide-border border-y border-border">
+              {navLinks.map((link) => {
+                const id = link.href.replace('#', '');
+                const isActive = activeSection === id;
+                return (
+                  <a
+                    key={link.href}
+                    href={link.href}
+                    onClick={(e) => handleNavClick(e, link.href)}
+                    className={`py-4 px-2 flex items-center justify-between font-mono text-sm uppercase tracking-widest transition-colors duration-fast ${
+                      isActive ? 'text-text-primary bg-surface' : 'text-text-secondary'
+                    }`}
+                  >
+                    <span>
+                      <span className="text-text-muted mr-3">{link.num}</span>
+                      {link.name}
+                    </span>
+                    <span className="text-text-muted">→</span>
+                  </a>
+                );
+              })}
+            </div>
 
-            <motion.a
-              href="#contact"
-              onClick={(e) => handleNavClick(e, '#contact')}
-              initial={{ y: 12, opacity: 0 }}
-              animate={{ y: 0, opacity: 1 }}
-              transition={{ duration: 0.3, delay: 0.3 }}
-              className="py-4 w-full text-center rounded-full bg-orange text-white font-sans font-bold shadow-sm hover:bg-orange-hover transition-colors duration-300"
-            >
-              Hire Me
-            </motion.a>
+            <div className="pt-6 space-y-4">
+              <a
+                href="#kontak"
+                onClick={(e) => handleNavClick(e, '#kontak')}
+                className="block w-full py-3.5 text-center border border-line-light text-text-primary font-mono text-xs uppercase tracking-widest rounded-sm hover:bg-text-primary hover:text-bg transition-colors duration-fast"
+              >
+                Punya Ide AR? Ayo Bahas →
+              </a>
+              <p className="font-mono text-[11px] uppercase tracking-widest text-text-muted text-center">
+                YOGYAKARTA, ID // T-DOT SYSTEM
+              </p>
+            </div>
           </motion.div>
         )}
       </AnimatePresence>

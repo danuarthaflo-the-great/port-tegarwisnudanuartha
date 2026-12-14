@@ -1,135 +1,188 @@
 export const defaultContent = {
   hero: {
-    badge: "✦ Available for new projects",
-    greeting: "Hi, I'm Tegar Wisnu Danuartha —",
-    role1: "Web Designer &",
-    role2: "Developer.",
-    subtitle: "Crafting interfaces that breathe and experiences that feel effortless.",
-    ctaPrimary: "See My Work",
-    ctaSecondary: "Get In Touch",
-    stats: [
-      { id: 1, value: "20+", label: "Projects Completed" },
-      { id: 2, value: "15+", label: "Happy Clients" },
-      { id: 3, value: "3+", label: "Years Experience" }
-    ]
-  },
-  marquee: {
-    items: "Laravel, PostgreSQL, React, Vue.js, Tailwind CSS, Figma, Alpine.js, Git, JavaScript, PHP"
-  },
-  about: {
-    badge: "ABOUT ME",
-    heading: "Saya percaya desain yang baik adalah yang tak terasa.",
-    paragraph1: "Saya adalah Web Designer & Developer yang memadukan estetika visual dengan logika teknis. Saya percaya antarmuka yang baik adalah yang tidak terasa — ia bekerja begitu mulus hingga pengguna fokus pada tujuan mereka, bukan pada desainnya.",
-    paragraph2: "Spesialisasi saya: membangun aplikasi web dari konsep hingga produk — mulai dari desain UI di Figma, frontend yang hidup, hingga backend Laravel yang solid di atas PostgreSQL.",
-    downloadCvText: "Download CV",
-    cardTitle: "Tegar Wisnu D.",
-    cardSubtitle: "CREATIVE ENGINEER",
-    cardStatus: "ONLINE",
-    cardLocation: "Indonesia",
-    cardInfoList: "Open to Remote, Based in ID, Freelance / Contract"
+    sectionNumber: '01',
+    monoLabel: 'AR / WEBAR / INTERACTIVE MULTIMEDIA',
+    title: 'AR & Interactive Multimedia Developer',
+    tagline: 'Membangun pengalaman AR yang bisa langsung dicoba.',
+    subtitle: 'WebAR · Unity AR · Aplikasi Multimedia Interaktif',
+    owner: 'Tegar Wisnu Danuartha',
+    location: 'Yogyakarta, Indonesia',
+    ctaPrimary: 'Lihat Proyek',
+    ctaSecondary: 'Coba Demo AR',
   },
   projects: {
-    badge: "SELECTED WORK",
-    heading: "Project yang pernah dibangun.",
-    subheading: "Dari ide ke produk yang berjalan.",
+    sectionNumber: '02',
+    badge: 'PROYEK UNGGULAN',
+    heading: 'Proyek Pilihan & Spec Sheet',
+    subheading: 'Implementasi WebAR, Unity AR, dan multimedia interaktif.',
     list: [
       {
         id: 1,
-        title: "AgroTrack",
-        description: "Sistem manajemen pertanian modern berbasis web terintegrasi yang melacak kesehatan tanaman, persediaan pupuk, hingga prediksi panen secara real-time.",
-        stack: ["Laravel", "PostgreSQL", "Alpine.js", "Tailwind"],
-        github: "https://github.com/tegarwisnu",
-        demo: "https://github.com/tegarwisnu",
-        featured: true
+        code: 'PRJ-01',
+        title: 'MANGGOLO FIGURA',
+        subtitle: 'Aplikasi Pratinjau Bingkai Foto AR',
+        badges: ['UNITY', 'MARKERLESS', 'MARKER'],
+        spec: {
+          platform: 'Android (.apk)',
+          engine: 'Unity, AR Foundation + ARCore, uGUI',
+          tracking: 'Markerless (deteksi dinding) + Marker',
+          status: 'Selesai (V1, skripsi S1)',
+        },
+        problem:
+          'Pembeli bingkai foto sering bingung memilih ukuran dan warna bingkai terhadap dinding rumah.',
+        solution:
+          'Aplikasi AR untuk pratinjau bingkai di dinding. Mode markerless (tap untuk menaruh bingkai di dinding), mode marker (cetak marker), katalog produk, kustomisasi foto dari galeri, dan tombol konsultasi/pesan langsung ke WhatsApp toko dengan pesan otomatis sesuai produk.',
+        technicalDetail:
+          'Model 3D dibuat di Blender, UI dirancang di Figma lalu diimplementasikan di Unity Canvas, 5 varian produk.',
+        resultLabel: 'Hasil',
+        result:
+          'Divalidasi 3 dosen ahli multimedia dengan skor 84,7% (kategori sangat baik).',
+        demoUrl: '',
+        githubUrl: 'https://github.com/danuarthaflo-the-great/ar-manggolo-figura',
+        image: '',
+        imageAlt: 'Tangkapan layar aplikasi AR Manggolo Figura',
+        isFirstDemo: false,
+        comingSoon: false,
       },
       {
         id: 2,
-        title: "DesignKit UI",
-        description: "Sebuah personal component library modern dan modular berbasis React & Tailwind CSS untuk mempercepat proses prototyping dengan standar visual tinggi.",
-        stack: ["React", "Tailwind CSS", "Storybook"],
-        github: "https://github.com/tegarwisnu",
-        demo: "https://github.com/tegarwisnu",
-        featured: false
+        code: 'PRJ-02',
+        title: 'AR GEOMETRI',
+        subtitle: 'Edukasi Matematika Interaktif',
+        badges: ['WEBAR', 'MARKER'],
+        spec: {
+          platform: 'Web (mobile browser)',
+          engine: 'three.js, MindAR, Vite',
+          tracking: 'Marker (logo sebagai marker)',
+          status: 'Live',
+        },
+        problem:
+          'Bangun ruang sulit dibayangkan hanya dari gambar 2D di buku.',
+        solution:
+          'WebAR berbasis marker. Scan marker, bangun ruang 3D muncul, dilengkapi panel info mengambang (nama dan rumus), slider ukuran yang tersinkron dengan kolom ukuran, dan katalog bangun ruang. Marker bisa diunduh langsung dari aplikasi.',
+        technicalDetail: '',
+        resultLabel: 'Hasil',
+        result: 'Berjalan di browser HP tanpa instal aplikasi.',
+        demoUrl: 'https://ar-geometri-theta.vercel.app',
+        githubUrl: 'https://github.com/danuarthaflo-the-great/ar-geometri',
+        image: '',
+        imageAlt: 'Tangkapan layar aplikasi WebAR AR Geometri',
+        isFirstDemo: true,
+        comingSoon: false,
       },
       {
         id: 3,
-        title: "KosManager",
-        description: "Aplikasi manajemen kos digital berbasis web untuk mempermudah pelacakan pembayaran, pemeliharaan gedung, dan kontrak sewa pelanggan.",
-        stack: ["Laravel", "MySQL", "Bootstrap"],
-        github: "https://github.com/tegarwisnu",
-        demo: "https://github.com/tegarwisnu",
-        featured: false
+        code: 'PRJ-03',
+        title: 'AR-INFOINTERAKTIF',
+        subtitle: 'Atlas Interaktif Nusantara',
+        badges: ['WEBAR'],
+        spec: {
+          platform: 'Web (mobile browser)',
+          engine: 'three.js, MindAR, Vite',
+          tracking: 'Image target',
+          status: 'Prototipe',
+        },
+        problem:
+          'Informasi landmark dan karya di museum biasanya statis dan terbatas pada papan teks.',
+        solution:
+          'Arahkan kamera ke gambar target (Tugu Yogyakarta, Prambanan, Monas, Jam Gadang, lukisan Penangkapan Diponegoro), panel info mengambang muncul dengan efek partikel bintang. Ketuk panel untuk membuka detail lengkap.',
+        technicalDetail: '',
+        resultLabel: 'Potensi',
+        result: 'Info interaktif untuk museum dan wisata edukasi.',
+        demoUrl: 'https://atlas-interaktif-nusantara.vercel.app/',
+        githubUrl: '',
+        image: '',
+        imageAlt: 'Tangkapan layar prototipe WebAR AR-InfoInteraktif',
+        isFirstDemo: false,
+        comingSoon: false,
       },
       {
         id: 4,
-        title: "PortalDesa",
-        description: "Platform website modern dan informatif untuk desa wisata guna mendigitalisasi layanan administrasi publik, pariwisata, dan info produk lokal.",
-        stack: ["Laravel", "PostgreSQL", "Vue.js"],
-        github: "https://github.com/tegarwisnu",
-        demo: "https://github.com/tegarwisnu",
-        featured: false
-      }
-    ]
+        code: 'PRJ-04',
+        title: 'AR KEMASAN',
+        subtitle: 'Coming Soon',
+        badges: ['WEBAR'],
+        spec: {
+          platform: 'Web',
+          engine: 'WebAR',
+          tracking: 'Image target',
+          status: 'Dalam pengembangan',
+        },
+        problem: '',
+        solution: '',
+        technicalDetail: '',
+        resultLabel: 'Konsep',
+        result:
+          'Scan kemasan produk, animasi video muncul di atas kemasan. Ditujukan untuk brand makanan dan minuman.',
+        demoUrl: '',
+        githubUrl: '',
+        image: '',
+        imageAlt: 'Pratinjau konsep AR Kemasan',
+        isFirstDemo: false,
+        comingSoon: true,
+      },
+    ],
   },
-  experience: {
-    badge: "EXPERIENCE",
-    heading: "Perjalanan karir Tegar.",
-    list: [
+  capabilities: {
+    sectionNumber: '03',
+    badge: 'KAPABILITAS',
+    heading: 'Fokus Pengembangan',
+    items: [
+      { number: '01', title: 'Marker-based AR' },
+      { number: '02', title: 'Markerless AR' },
+      { number: '03', title: 'WebAR' },
+      { number: '04', title: 'Aset 3D (Blender)' },
+      { number: '05', title: 'UI/UX untuk AR' },
+      { number: '06', title: 'Aplikasi Multimedia Interaktif' },
+    ],
+  },
+  tools: {
+    sectionNumber: '04',
+    badge: 'TOOLS',
+    heading: 'Perangkat & Teknologi',
+    categories: [
       {
-        id: 1,
-        year: "2023 – Sekarang",
-        role: "Freelance Web Developer & Designer",
-        company: "Self-Employed / Remote",
-        description: "Membangun aplikasi web kustom berskala kecil hingga menengah. Mengintegrasikan backend Laravel yang aman dengan antarmuka pengguna interaktif menggunakan React dan Tailwind CSS. Berkolaborasi langsung dengan klien untuk menerjemahkan kebutuhan bisnis menjadi solusi perangkat lunak yang fungsional.",
-        highlights: ["Laravel apps development", "UI/UX design & Figma prototyping", "Responsive web architectures"]
+        label: 'AR / 3D',
+        items: ['Unity', 'C#', 'AR Foundation', 'ARCore', 'three.js', 'MindAR', 'Blender'],
       },
       {
-        id: 2,
-        year: "2022 – 2023",
-        role: "Junior Web Developer",
-        company: "Vortex Digital Agency",
-        description: "Bekerja dalam tim pengembang untuk memelihara, memperluas, dan mengoptimalkan sistem manajemen internal perusahaan. Merancang serta menerapkan RESTful API menggunakan Laravel untuk mendukung sinkronisasi data seluler.",
-        highlights: ["System maintenance", "Laravel REST API integration", "Database query optimization"]
+        label: 'Desain',
+        items: ['Figma'],
       },
       {
-        id: 3,
-        year: "2021 – 2022",
-        role: "Web Design Intern",
-        company: "Nebula Creative Studio",
-        description: "Membantu tim desain UI/UX dalam merancang prototipe antarmuka untuk landing page klien. Melakukan perancangan ulang (redesign) komponen antarmuka yang kurang responsif berdasarkan pengujian pengguna awal.",
-        highlights: ["Landing pages creation", "Figma mockup designs", "UI Redesign workflows"]
-      }
-    ]
+        label: 'Web (Proyek Ini)',
+        items: ['Vite', 'React', 'Tailwind CSS', 'Framer Motion'],
+      },
+    ],
+    otherLabel: 'Lainnya',
+    otherItems: ['Laravel', 'PostgreSQL', 'Kotlin'],
   },
-  skills: {
-    badge: "TECH STACK",
-    heading: "Tools yang dikuasai Tegar."
+  about: {
+    sectionNumber: '05',
+    badge: 'TENTANG',
+    heading: 'Tegar Wisnu Danuartha',
+    bio: 'Mahasiswa S1 Sistem Informasi (transfer) Universitas AMIKOM Yogyakarta, berfokus membuat pengalaman AR dan aplikasi multimedia interaktif dari prototipe hingga bisa dicoba pengguna. Terbuka untuk kolaborasi dengan UMKM, museum, brand F&B, dan sektor edukasi.',
+    location: 'Yogyakarta, Indonesia',
+    image: '/profile.jpg',
+    imageAlt: 'Foto profil Tegar Wisnu Danuartha — AR & Interactive Multimedia Developer',
   },
   contact: {
-    badge: "GET IN TOUCH",
-    heading: "Mari buat sesuatu yang luar biasa bersama.",
-    subheading: "Punya ide project menarik atau hanya ingin berdiskusi? Jangan ragu untuk menghubungi saya.",
-    emailLabel: "Email Saya",
-    emailValue: "tegarwisnudanuartha@gmail.com",
-    whatsappNumber: "6285158129774",
-    preferredMethod: "whatsapp", // 'whatsapp' or 'email'
-    locationLabel: "Lokasi",
-    locationValue: "D.I.Yogyakarta, Indonesia",
-    statusLabel: "Status Ketersediaan",
-    statusValue: "Tersedia untuk project baru",
-    formNameLabel: "Nama Lengkap",
-    formEmailLabel: "Alamat Email",
-    formMessageLabel: "Pesan",
-    formSubmitText: "Kirim Pesan",
-    formSuccessTitle: "Pesan Terkirim!",
-    formSuccessDesc: "Terima kasih telah menghubungi saya. Saya akan segera membalas email Anda dalam waktu 24 jam."
+    sectionNumber: '06',
+    badge: 'KONTAK',
+    heading: 'Punya ide AR? Ayo bahas.',
+    email: 'tegarwisnudanuartha@gmail.com',
+    whatsappDisplay: '085158129774',
+    whatsappHref: 'https://wa.me/6285158129774',
+    linkedinName: 'Tegar Wisnu Danuartha',
+    linkedinUrl: '[ISI]',
+    githubUrl: 'https://github.com/danuarthaflo-the-great',
   },
   footer: {
-    copyright: "© 2025 Tegar Wisnu Danuartha",
-    tagline: "Crafted with precision & ☕"
+    copyright: '© 2026 Tegar Wisnu Danuartha',
+    location: 'Yogyakarta',
   },
   auth: {
-    username: "tegar",
-    password: "tegarportfolio"
-  }
+    username: 'tegar',
+    password: 'tegarportfolio',
+  },
 };

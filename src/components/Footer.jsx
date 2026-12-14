@@ -1,40 +1,31 @@
-import React from 'react';
-import { useContent } from '../context/ContentContext';
+import { useContent } from '../context/contentStore';
+import { TDotMark } from './TDotLogo';
 
 const Footer = () => {
   const { content } = useContent();
+  const { footer } = content;
 
   return (
-    <footer className="bg-cream border-t border-border-warm py-10 overflow-hidden relative z-10">
-      <div className="max-w-[1100px] mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
-
-        {/* Left Column */}
-        <div className="flex flex-col sm:flex-row items-center gap-2 text-sm font-sans text-ink-light text-center sm:text-left select-none">
-          <span>{content.footer.copyright}</span>
-          <span className="hidden sm:inline text-ink-light/20">|</span>
+    <footer className="bg-bg py-8 relative z-10">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-widest text-text-secondary">
+          <span>{footer.copyright}</span>
+          <span className="text-border" aria-hidden="true">|</span>
           <a
             href="#admin"
-            className="hover:text-orange hover:underline transition-colors font-medium cursor-pointer"
+            className="text-text-muted hover:text-text-primary transition-colors duration-fast"
           >
-            Admin Panel
+            Admin
           </a>
         </div>
 
-        {/* Center Column: Logo */}
-        <div className="flex items-center justify-center">
-          <img
-            src="/logo.png"
-            style={{ height: '28px' }}
-            className="w-auto opacity-60 object-contain select-none"
-            alt="Tegar Logo"
-          />
+        <div className="inline-flex items-center gap-2 text-text-primary">
+          <TDotMark size={20} />
         </div>
 
-        {/* Right Column */}
-        <div className="text-sm font-sans text-ink-light text-center sm:text-right select-none">
-          {content.footer.tagline}
+        <div className="font-mono text-xs uppercase tracking-widest text-text-muted">
+          {footer.location} // AR &amp; INTERACTIVE MULTIMEDIA
         </div>
-
       </div>
     </footer>
   );

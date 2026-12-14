@@ -1,18 +1,15 @@
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import { useState } from 'react';
 import { defaultContent } from '../data/defaultContent';
+import { ContentContext } from './contentStore';
 
-const ContentContext = createContext(null);
-
-const LOCAL_STORAGE_KEY = 'twd-portfolio-content';
+const LOCAL_STORAGE_KEY = 'twd-portfolio-content-v2';
 
 export const ContentProvider = ({ children }) => {
   const [content, setContent] = useState(() => {
     try {
       const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (stored) {
-        // Deep merge or parsing stored content
         const parsed = JSON.parse(stored);
-        // Ensure default structure is preserved if fields are missing in stored localStorage
         return { ...defaultContent, ...parsed };
       }
     } catch (e) {
@@ -50,12 +47,4 @@ export const ContentProvider = ({ children }) => {
       {children}
     </ContentContext.Provider>
   );
-};
-
-export const useContent = () => {
-  const context = useContext(ContentContext);
-  if (!context) {
-    throw new Error('useContent must be used within a ContentProvider');
-  }
-  return context;
 };

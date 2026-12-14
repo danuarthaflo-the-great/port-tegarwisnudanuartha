@@ -1,89 +1,77 @@
-import React from 'react';
 import { motion } from 'framer-motion';
-import TechIcon from './TechIcons';
-import { useContent } from '../context/ContentContext';
-
-const skillCategories = [
-  {
-    title: 'Languages',
-    icons: ['php', 'javascript', 'html5', 'css3', 'sql'],
-  },
-  {
-    title: 'Frameworks',
-    icons: ['laravel', 'react', 'vue', 'alpine', 'tailwind', 'bootstrap'],
-  },
-  {
-    title: 'Database',
-    icons: ['postgresql', 'mysql', 'redis'],
-  },
-  {
-    title: 'Tools',
-    icons: ['git', 'figma', 'vscode', 'postman', 'vite', 'docker'],
-  },
-  {
-    title: 'Deploy',
-    icons: ['vercel', 'railway', 'nginx', 'cpanel'],
-  },
-];
+import { useContent } from '../context/contentStore';
 
 const Skills = () => {
   const { content } = useContent();
+  const { tools } = content;
 
   return (
-    <section 
-      id="skills" 
-      className="relative py-24 sm:py-[160px] bg-cream-deep overflow-hidden border-t border-border-warm"
+    <section
+      id="tools"
+      className="relative py-20 sm:py-28 bg-bg border-b border-border"
     >
-      <div className="max-w-[1100px] mx-auto px-6 relative z-10">
-        
+      <div className="max-w-6xl mx-auto px-4 sm:px-6">
         {/* Section Header */}
-        <motion.div 
-          initial={{ opacity: 0, y: 28 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: '-100px' }}
-          transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
-          className="text-left mb-[64px]"
-        >
-          <span className="text-[12px] font-sans font-bold uppercase tracking-[0.08em] text-orange block mb-3">
-            {content.skills.badge}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-8 mb-10 border-b border-border">
+          <div>
+            <div className="inline-flex items-center gap-3 mb-3">
+              <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
+                {tools.sectionNumber}
+              </span>
+              <span className="w-4 h-px bg-border" aria-hidden="true" />
+              <span className="font-mono text-xs uppercase tracking-widest text-text-secondary">
+                {tools.badge}
+              </span>
+            </div>
+            <h2 className="font-sans font-extrabold text-3xl sm:text-4xl text-text-primary tracking-tight">
+              {tools.heading}
+            </h2>
+          </div>
+          <span className="font-mono text-xs uppercase tracking-widest text-text-muted">
+            TECH SPEC // STACK
           </span>
-          <h2 className="text-4xl md:text-[48px] font-sans font-extrabold text-ink leading-tight tracking-tight">
-            {content.skills.heading}
-          </h2>
-        </motion.div>
+        </div>
 
-        {/* Categories Stack */}
-        <div className="space-y-16">
-          {skillCategories.map((category, catIdx) => (
-            <motion.div 
-              key={catIdx}
-              initial={{ opacity: 0, y: 20 }}
+        {/* Categorized Mono Rows */}
+        <div className="border border-border bg-surface divide-y divide-border">
+          {tools.categories.map((category, idx) => (
+            <motion.div
+              key={category.label}
+              initial={{ opacity: 0, y: 10 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: '-80px' }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1], delay: catIdx * 0.04 }}
-              className="space-y-4"
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.2, delay: idx * 0.04, ease: [0.22, 1, 0.36, 1] }}
+              className="grid grid-cols-1 md:grid-cols-12"
             >
-              {/* Category Header */}
-              <div className="text-left mb-4">
-                <h3 className="text-xs font-mono font-bold text-ink-light uppercase tracking-widest">
-                  {category.title}
+              <div className="md:col-span-3 px-5 py-4 md:py-5 border-b md:border-b-0 md:border-r border-border bg-bg/50 flex items-center">
+                <h3 className="font-mono text-xs uppercase tracking-widest text-text-secondary">
+                  {category.label}
                 </h3>
               </div>
 
-              {/* Tech Icons */}
-              <div className="flex flex-wrap gap-x-8 gap-y-6">
-                {category.icons.map((iconKey) => (
-                  <TechIcon 
-                    key={iconKey}
-                    iconKey={iconKey}
-                    className="w-20"
-                  />
+              <div className="md:col-span-9 px-5 py-4 md:py-5 flex flex-wrap items-center gap-2">
+                {category.items.map((item) => (
+                  <span
+                    key={item}
+                    className="px-3 py-1.5 border border-border bg-bg font-mono text-xs uppercase tracking-wider text-text-primary rounded-xs"
+                  >
+                    {item}
+                  </span>
                 ))}
               </div>
             </motion.div>
           ))}
-        </div>
 
+          {/* Lainnya: satu baris kecil di bawah */}
+          <div className="px-5 py-3.5 bg-bg/70 flex flex-wrap items-center gap-x-4 gap-y-1">
+            <span className="font-mono text-[11px] uppercase tracking-widest text-text-muted">
+              {tools.otherLabel}:
+            </span>
+            <span className="font-mono text-[11px] uppercase tracking-wider text-text-secondary">
+              {tools.otherItems.join(' · ')}
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

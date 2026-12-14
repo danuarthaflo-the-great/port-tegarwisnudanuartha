@@ -1,11 +1,11 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { MotionConfig } from 'framer-motion';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import MarqueeStrip from './components/MarqueeStrip';
-import About from './components/About';
 import Projects from './components/Projects';
-import Experience from './components/Experience';
+import Capabilities from './components/Capabilities';
 import Skills from './components/Skills';
+import About from './components/About';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import AdminPanel from './components/AdminPanel';
@@ -15,8 +15,10 @@ import { ContentProvider } from './context/ContentContext';
 function AppContent() {
   const [isAdmin, setIsAdmin] = useState(window.location.hash === '#admin');
   const [isAuthenticated, setIsAuthenticated] = useState(() => {
-    return localStorage.getItem('twd-admin-auth') === 'true' || 
-           sessionStorage.getItem('twd-admin-auth') === 'true';
+    return (
+      localStorage.getItem('twd-admin-auth') === 'true' ||
+      sessionStorage.getItem('twd-admin-auth') === 'true'
+    );
   });
 
   useEffect(() => {
@@ -28,11 +30,7 @@ function AppContent() {
       // Ctrl + Shift + A
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
         e.preventDefault();
-        if (window.location.hash === '#admin') {
-          window.location.hash = '';
-        } else {
-          window.location.hash = '#admin';
-        }
+        window.location.hash = window.location.hash === '#admin' ? '' : '#admin';
       }
     };
 
@@ -56,7 +54,7 @@ function AppContent() {
   };
 
   return (
-    <div className="bg-cream min-h-screen font-sans text-ink antialiased relative">
+    <div className="bg-bg min-h-screen font-sans text-text-primary antialiased relative">
       {isAdmin ? (
         isAuthenticated ? (
           <AdminPanel onClose={closeAdmin} onLogout={handleLogout} />
@@ -65,27 +63,17 @@ function AppContent() {
         )
       ) : (
         <>
-          {/* T-System Navigation */}
           <Navbar />
 
-          {/* Main Sections */}
           <main className="relative z-10">
             <Hero />
-            
-            {/* Tech Ribbon */}
-            <MarqueeStrip />
-            
-            <About />
             <Projects />
-            
-            {/* Dark contrast experience timeline */}
-            <Experience />
-            
+            <Capabilities />
             <Skills />
+            <About />
             <Contact />
           </main>
 
-          {/* Footer */}
           <Footer />
         </>
       )}
@@ -95,9 +83,11 @@ function AppContent() {
 
 function App() {
   return (
-    <ContentProvider>
-      <AppContent />
-    </ContentProvider>
+    <MotionConfig reducedMotion="user">
+      <ContentProvider>
+        <AppContent />
+      </ContentProvider>
+    </MotionConfig>
   );
 }
 
