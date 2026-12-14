@@ -36,7 +36,7 @@ export const defaultContent = {
           'Model 3D dibuat di Blender, UI dirancang di Figma lalu diimplementasikan di Unity Canvas, 5 varian produk.',
         resultLabel: 'Hasil',
         result:
-          'Divalidasi 3 dosen ahli multimedia dengan skor 84,7% (kategori sangat baik).',
+          'Divalidasi 3 dosen ahli AR dan multimedia interaktif dengan skor 84,7% (kategori sangat baik).',
         demoUrl: '',
         githubUrl: 'https://github.com/danuarthaflo-the-great/ar-manggolo-figura',
         image: '',
@@ -85,7 +85,7 @@ export const defaultContent = {
         problem:
           'Informasi landmark dan karya di museum biasanya statis dan terbatas pada papan teks.',
         solution:
-          'Arahkan kamera ke gambar target (Tugu Yogyakarta, Prambanan, Monas, Jam Gadang, lukisan Penangkapan Diponegoro), panel info mengambang muncul dengan efek partikel bintang. Ketuk panel untuk membuka detail lengkap.',
+          'Arahkan kamera ke gambar target (image targets terdaftar : Tugu Yogyakarta, Prambanan, Monas, Jam Gadang, lukisan Penangkapan Diponegoro), panel info mengambang muncul dengan efek partikel bintang. Ketuk panel untuk membuka detail lengkap.',
         technicalDetail: '',
         resultLabel: 'Potensi',
         result: 'Info interaktif untuk museum dan wisata edukasi.',
