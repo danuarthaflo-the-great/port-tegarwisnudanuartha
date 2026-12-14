@@ -185,7 +185,7 @@ export const defaultContent = {
       },
     ],
     otherLabel: 'Lainnya',
-    otherItems: ['Laravel', 'PostgreSQL', 'Kotlin'],
+    otherItems: ['Laravel', 'PostgreSQL','XAMPP', 'Kotlin'],
   },
   about: {
     sectionNumber: '05',
