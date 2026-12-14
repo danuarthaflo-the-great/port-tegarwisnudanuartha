@@ -173,7 +173,7 @@ export const defaultContent = {
     categories: [
       {
         label: 'AR / 3D',
-        items: ['Unity', 'C#', 'AR Foundation', 'ARCore', 'three.js', 'MindAR', 'Blender'],
+        items: ['Unity', 'C#', 'AR Foundation', 'Vuforia', 'ARCore', 'three.js', 'MindAR', 'Blender'],
       },
       {
         label: 'Desain',
