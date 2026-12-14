@@ -174,7 +174,7 @@ export const defaultContent = {
     whatsappDisplay: '085158129774',
     whatsappHref: 'https://wa.me/6285158129774',
     linkedinName: 'Tegar Wisnu Danuartha',
-    linkedinUrl: 'www.linkedin.com/in/tegarwisnudanuartha',
+    linkedinUrl: 'https://www.linkedin.com/in/tegarwisnudanuartha',
     githubUrl: 'https://github.com/danuarthaflo-the-great',
   },
   footer: {

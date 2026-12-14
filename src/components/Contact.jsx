@@ -23,10 +23,13 @@ const Contact = () => {
     window.open(url, '_blank', 'noopener,noreferrer');
   };
 
-  const linkedinHasUrl =
-    contact.linkedinUrl &&
-    contact.linkedinUrl !== '[ISI]' &&
-    contact.linkedinUrl.startsWith('http');
+  const rawLinkedinUrl = contact.linkedinUrl?.trim() || '';
+  const linkedinHasUrl = Boolean(rawLinkedinUrl && rawLinkedinUrl !== '[ISI]');
+  const linkedinHref = linkedinHasUrl
+    ? /^https?:\/\//i.test(rawLinkedinUrl)
+      ? rawLinkedinUrl
+      : `https://${rawLinkedinUrl}`
+    : '';
 
   return (
     <section
@@ -119,7 +122,7 @@ const Contact = () => {
             {/* LinkedIn */}
             {linkedinHasUrl ? (
               <a
-                href={contact.linkedinUrl}
+                href={linkedinHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group p-5 sm:p-6 flex items-center justify-between gap-4 hover:bg-bg transition-colors duration-fast"
