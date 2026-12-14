@@ -385,18 +385,32 @@ const AdminPanel = ({ onClose, onLogout }) => {
           )}
 
           {activeTab === 'capabilities' && (
-            <div className="max-w-2xl border border-border bg-surface p-6 space-y-4">
+            <div className="max-w-2xl space-y-4">
               {content.capabilities.items.map((item, idx) => (
-                <InputField
+                <div
                   key={item.number}
-                  label={`Sel ${item.number}`}
-                  value={item.title}
-                  onChange={(e) => {
-                    const updated = [...content.capabilities.items];
-                    updated[idx] = { ...updated[idx], title: e.target.value };
-                    handleChange('capabilities', 'items', updated);
-                  }}
-                />
+                  className="border border-border bg-surface p-6 space-y-4"
+                >
+                  <InputField
+                    label={`Sel ${item.number} — Judul`}
+                    value={item.title}
+                    onChange={(e) => {
+                      const updated = [...content.capabilities.items];
+                      updated[idx] = { ...updated[idx], title: e.target.value };
+                      handleChange('capabilities', 'items', updated);
+                    }}
+                  />
+                  <TextAreaField
+                    label={`Sel ${item.number} — Deskripsi`}
+                    rows={2}
+                    value={item.description}
+                    onChange={(e) => {
+                      const updated = [...content.capabilities.items];
+                      updated[idx] = { ...updated[idx], description: e.target.value };
+                      handleChange('capabilities', 'items', updated);
+                    }}
+                  />
+                </div>
               ))}
             </div>
           )}

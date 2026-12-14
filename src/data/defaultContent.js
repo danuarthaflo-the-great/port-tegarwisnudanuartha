@@ -128,12 +128,42 @@ export const defaultContent = {
     badge: 'KAPABILITAS',
     heading: 'Fokus Pengembangan',
     items: [
-      { number: '01', title: 'Marker-based AR' },
-      { number: '02', title: 'Markerless AR' },
-      { number: '03', title: 'WebAR' },
-      { number: '04', title: 'Aset 3D (Blender)' },
-      { number: '05', title: 'UI/UX untuk AR' },
-      { number: '06', title: 'Aplikasi Multimedia Interaktif' },
+      {
+        number: '01',
+        title: 'Marker-based AR',
+        description:
+          'Objek 3D muncul saat kamera mengenali marker. Dipakai di AR Geometri (MindAR) dan mode marker Manggolo Figura.',
+      },
+      {
+        number: '02',
+        title: 'Markerless AR',
+        description:
+          'Objek ditempatkan di permukaan nyata lewat deteksi bidang, tanpa marker. Dipakai di Manggolo Figura untuk pratinjau bingkai di dinding.',
+      },
+      {
+        number: '03',
+        title: 'WebAR',
+        description:
+          'AR langsung di browser HP tanpa instal aplikasi, dibangun dengan three.js dan MindAR, seperti AR Geometri dan ar-infointeraktif.',
+      },
+      {
+        number: '04',
+        title: 'Aset 3D (Blender)',
+        description:
+          'Pemodelan dan ekspor aset 3D siap pakai di Unity dan web, termasuk model bingkai Manggolo Figura.',
+      },
+      {
+        number: '05',
+        title: 'UI/UX (Figma)',
+        description:
+          'Desain antarmuka dan alur pengguna di Figma, lalu diimplementasikan ke Unity Canvas dan web, termasuk UI mengambang untuk mode AR.',
+      },
+      {
+        number: '06',
+        title: 'Aplikasi Multimedia Interaktif',
+        description:
+          'Perpaduan visual, animasi, dan interaksi menjadi aplikasi edukasi, katalog, dan informasi yang bisa langsung dicoba.',
+      },
     ],
   },
   tools: {

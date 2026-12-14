@@ -10,7 +10,24 @@ export const ContentProvider = ({ children }) => {
       const stored = localStorage.getItem(LOCAL_STORAGE_KEY);
       if (stored) {
         const parsed = JSON.parse(stored);
-        return { ...defaultContent, ...parsed };
+        const merged = { ...defaultContent, ...parsed };
+        if (Array.isArray(parsed?.capabilities?.items)) {
+          merged.capabilities = {
+            ...defaultContent.capabilities,
+            ...parsed.capabilities,
+            items: parsed.capabilities.items.map((item, idx) => {
+              const fallbackItem =
+                defaultContent.capabilities.items.find((d) => d.number === item.number) ||
+                defaultContent.capabilities.items[idx];
+              return {
+                ...fallbackItem,
+                ...item,
+                description: item.description ?? fallbackItem?.description ?? '',
+              };
+            }),
+          };
+        }
+        return merged;
       }
     } catch (e) {
       console.error('Failed to parse portfolio content from localStorage:', e);
